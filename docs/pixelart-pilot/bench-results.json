@@ -1,0 +1,357 @@
+{
+ "bundle": {
+  "minKB": 475.2,
+  "gzipKB": 122.6
+ },
+ "three": [
+  {
+   "name": "default px3 / 8 npc",
+   "opts": {
+    "px": 3,
+    "npcs": 8,
+    "shadows": false,
+    "postFullRes": false,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    426,
+    240
+   ],
+   "submitMs": 0.5,
+   "frameMs": 14.2,
+   "info": {
+    "calls": 4,
+    "triangles": 1882,
+    "geometries": 3,
+    "textures": 4,
+    "programs": 4
+   },
+   "jsHeapMB": 6.3
+  },
+  {
+   "name": "px1",
+   "opts": {
+    "px": 1,
+    "npcs": 8,
+    "shadows": false,
+    "postFullRes": false,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    1280,
+    720
+   ],
+   "submitMs": 0.5,
+   "frameMs": 68.7,
+   "info": {
+    "calls": 4,
+    "triangles": 1882,
+    "geometries": 3,
+    "textures": 4,
+    "programs": 4
+   },
+   "jsHeapMB": 6.3
+  },
+  {
+   "name": "px2",
+   "opts": {
+    "px": 2,
+    "npcs": 8,
+    "shadows": false,
+    "postFullRes": false,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    640,
+    360
+   ],
+   "submitMs": 0.4,
+   "frameMs": 24.9,
+   "info": {
+    "calls": 4,
+    "triangles": 1882,
+    "geometries": 3,
+    "textures": 4,
+    "programs": 4
+   },
+   "jsHeapMB": 6.5
+  },
+  {
+   "name": "px4",
+   "opts": {
+    "px": 4,
+    "npcs": 8,
+    "shadows": false,
+    "postFullRes": false,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    320,
+    180
+   ],
+   "submitMs": 0.2,
+   "frameMs": 9.2,
+   "info": {
+    "calls": 4,
+    "triangles": 1882,
+    "geometries": 3,
+    "textures": 4,
+    "programs": 4
+   },
+   "jsHeapMB": 7.6
+  },
+  {
+   "name": "64 npc",
+   "opts": {
+    "px": 3,
+    "npcs": 64,
+    "shadows": false,
+    "postFullRes": false,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    426,
+    240
+   ],
+   "submitMs": 0.2,
+   "frameMs": 14.8,
+   "info": {
+    "calls": 4,
+    "triangles": 1994,
+    "geometries": 3,
+    "textures": 4,
+    "programs": 4
+   },
+   "jsHeapMB": 11.1
+  },
+  {
+   "name": "256 npc",
+   "opts": {
+    "px": 3,
+    "npcs": 256,
+    "shadows": false,
+    "postFullRes": false,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    426,
+    240
+   ],
+   "submitMs": 0.4,
+   "frameMs": 18.5,
+   "info": {
+    "calls": 4,
+    "triangles": 2378,
+    "geometries": 3,
+    "textures": 4,
+    "programs": 4
+   },
+   "jsHeapMB": 10.6
+  },
+  {
+   "name": "1024 npc",
+   "opts": {
+    "px": 3,
+    "npcs": 1024,
+    "shadows": false,
+    "postFullRes": false,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    426,
+    240
+   ],
+   "submitMs": 0.4,
+   "frameMs": 27.9,
+   "info": {
+    "calls": 4,
+    "triangles": 3914,
+    "geometries": 3,
+    "textures": 4,
+    "programs": 4
+   },
+   "jsHeapMB": 10.2
+  },
+  {
+   "name": "shadows on",
+   "opts": {
+    "px": 3,
+    "npcs": 8,
+    "shadows": true,
+    "postFullRes": false,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    426,
+    240
+   ],
+   "submitMs": 0.4,
+   "frameMs": 20.9,
+   "info": {
+    "calls": 5,
+    "triangles": 3744,
+    "geometries": 3,
+    "textures": 5,
+    "programs": 5
+   },
+   "jsHeapMB": 7.6
+  },
+  {
+   "name": "dither on",
+   "opts": {
+    "px": 3,
+    "npcs": 8,
+    "shadows": false,
+    "postFullRes": false,
+    "dither": true,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    426,
+    240
+   ],
+   "submitMs": 0.3,
+   "frameMs": 17.7,
+   "info": {
+    "calls": 4,
+    "triangles": 1882,
+    "geometries": 3,
+    "textures": 4,
+    "programs": 4
+   },
+   "jsHeapMB": 7
+  },
+  {
+   "name": "post at FULL res (naive)",
+   "opts": {
+    "px": 3,
+    "npcs": 8,
+    "shadows": false,
+    "postFullRes": true,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    426,
+    240
+   ],
+   "submitMs": 0.3,
+   "frameMs": 88,
+   "info": {
+    "calls": 2,
+    "triangles": 1864,
+    "geometries": 2,
+    "textures": 2,
+    "programs": 2
+   },
+   "jsHeapMB": 7.4
+  },
+  {
+   "name": "post at FULL res px2",
+   "opts": {
+    "px": 2,
+    "npcs": 8,
+    "shadows": false,
+    "postFullRes": true,
+    "dither": false,
+    "w": 1280,
+    "h": 720
+   },
+   "rt": [
+    640,
+    360
+   ],
+   "submitMs": 0.3,
+   "frameMs": 66.7,
+   "info": {
+    "calls": 2,
+    "triangles": 1864,
+    "geometries": 2,
+    "textures": 2,
+    "programs": 2
+   },
+   "jsHeapMB": 5.6
+  },
+  {
+   "name": "mobile 390x844 px2",
+   "opts": {
+    "px": 2,
+    "npcs": 8,
+    "shadows": false,
+    "postFullRes": false,
+    "dither": false,
+    "w": 390,
+    "h": 844
+   },
+   "rt": [
+    195,
+    422
+   ],
+   "submitMs": 0.2,
+   "frameMs": 9.4,
+   "info": {
+    "calls": 4,
+    "triangles": 1882,
+    "geometries": 3,
+    "textures": 4,
+    "programs": 4
+   },
+   "jsHeapMB": 9.2
+  }
+ ],
+ "canvas2d": [
+  {
+   "w": 1280,
+   "h": 720,
+   "sprites": 8,
+   "frameMs": 0.6
+  },
+  {
+   "w": 1280,
+   "h": 720,
+   "sprites": 64,
+   "frameMs": 2.3
+  },
+  {
+   "w": 1280,
+   "h": 720,
+   "sprites": 256,
+   "frameMs": 8
+  },
+  {
+   "w": 1280,
+   "h": 720,
+   "sprites": 1024,
+   "frameMs": 28.8
+  }
+ ],
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[.WebGL-0x47c0036e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x47c0036e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x47c0036e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x47c0036e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+  "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+  "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+  "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+  "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently"
+ ]
+}

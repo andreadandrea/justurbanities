@@ -1,0 +1,37 @@
+{
+ "cell": 64,
+ "cols": 20,
+ "rows": 8,
+ "chars": [
+  "samir",
+  "ben",
+  "anna",
+  "maya",
+  "tom",
+  "zoe",
+  "luca",
+  "siobhan"
+ ],
+ "order": [
+  "idle_down_01",
+  "idle_left_01",
+  "idle_right_01",
+  "idle_up_01",
+  "walk_down_01",
+  "walk_down_02",
+  "walk_down_03",
+  "walk_down_04",
+  "walk_left_01",
+  "walk_left_02",
+  "walk_left_03",
+  "walk_left_04",
+  "walk_right_01",
+  "walk_right_02",
+  "walk_right_03",
+  "walk_right_04",
+  "walk_up_01",
+  "walk_up_02",
+  "walk_up_03",
+  "walk_up_04"
+ ]
+}

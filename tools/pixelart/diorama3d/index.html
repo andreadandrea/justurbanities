@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel diorama 3D (prototipo)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #1d1a22; color: #e8e2d4; font: 14px system-ui, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 16px; }
+  canvas { width: 100%; height: auto; image-rendering: pixelated; display: block; background: #000; }
+  label { margin-right: 16px; white-space: nowrap; }
+  #hud { margin-top: 8px; font-variant-numeric: tabular-nums; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/examples/jsm/utils/BufferGeometryUtils.js": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js"
+} }
+</script>
+</head>
+<body>
+<main>
+  <canvas id="c" width="1280" height="720"></canvas>
+  <p>
+    <label>pixel <select id="px"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+    <label>NPC <input id="npcs" type="number" value="8" min="1" max="2000" style="width:5em"></label>
+    <label><input id="shadows" type="checkbox"> ombre</label>
+    <label><input id="dither" type="checkbox"> dither</label>
+    <label><input id="outlines" type="checkbox" checked> contorni</label>
+    <label><input id="full" type="checkbox"> post a risoluzione piena (naive)</label>
+  </p>
+  <div id="hud"></div>
+  <p>Serve <code>atlas.png</code> + <code>atlas.json</code> nella stessa cartella (<code>python3 tools/pixelart/make_atlas.py</code>) e un server statico.</p>
+</main>
+<script type="module">
+  import { createDiorama } from "./diorama.js";
+  const $ = (id) => document.getElementById(id);
+  let d = null, raf = 0;
+  async function start() {
+    cancelAnimationFrame(raf); if (d) d.dispose();
+    const old = $("c"), c = old.cloneNode(); old.replaceWith(c);   // a fresh canvas: a context cannot be re-created on the same one
+    d = await createDiorama(c, { px: +$("px").value, npcs: +$("npcs").value, shadows: $("shadows").checked, dither: $("dither").checked,
+      outlines: $("outlines").checked, postFullRes: $("full").checked });
+    let last = performance.now(), acc = 0, n = 0;
+    const loop = (t) => {
+      const dt = Math.min(0.05, (t - last) / 1000); last = t; acc += dt; n++;
+      d.render(dt);
+      if (acc > 0.5) { const i = d.info(); $("hud").textContent = `${(n / acc).toFixed(0)} fps · RT ${d.rtW}×${d.rtH} · ${i.calls} draw call · ${i.triangles} triangoli · ${i.textures} texture`; acc = 0; n = 0; }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  }
+  for (const id of ["px", "npcs", "shadows", "dither", "outlines", "full"]) $(id).addEventListener("change", start);
+  start();
+</script>
+</body>
+</html>
