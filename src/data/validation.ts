@@ -22,7 +22,8 @@ export const assetManifestSchema = z.object({
             portraits: z.record(z.string(), z.string()).optional(),
             atlasImage: z.string().optional(),
             atlasJson: z.string().optional(),
-            spritesDir: z.string().optional()
+            spritesDir: z.string().optional(),
+            pixelSpritesDir: z.string().optional()
           })
           .optional(),
         icon: z.string().optional(),

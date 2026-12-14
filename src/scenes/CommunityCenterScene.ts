@@ -91,7 +91,8 @@ export class CommunityCenterScene extends BaseScene {
 
   private npcEntity(npc: Npc): RenderableEntity {
     const id = npc.placement.npcId;
-    const image = npc.sprite?.image() ?? this.deps.assets.getImage(`${id}:icon`);
+    const spriteImage = npc.sprite?.image();
+    const image = spriteImage ?? this.deps.assets.getImage(`${id}:icon`);
     return {
       id,
       label: this.speakerLabel(npc.placement),
@@ -100,6 +101,7 @@ export class CommunityCenterScene extends BaseScene {
       width: 132,
       height: 150,
       image,
+      pixelArt: spriteImage !== undefined && npc.sprite?.pixelArt === true,
       interactive: true
     };
   }

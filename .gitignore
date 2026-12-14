@@ -6,3 +6,5 @@ dist
 *.log
 coverage
 .claude
+__pycache__/
+*.pyc

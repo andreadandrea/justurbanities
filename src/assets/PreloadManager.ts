@@ -14,6 +14,8 @@ export type AssetManifest = {
       atlasImage?: string;
       atlasJson?: string;
       spritesDir?: string;
+      /** 64×64 pixel-art frames (same frame ids as spritesDir); preferred when present. */
+      pixelSpritesDir?: string;
     };
     icon?: string;
     portrait?: string;

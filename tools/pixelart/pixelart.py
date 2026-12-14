@@ -181,6 +181,22 @@ def foreground_mask(rgb: np.ndarray, threshold: float = 46.0) -> np.ndarray:
     return open_(m, 1)
 
 
+def split_merged(counts: np.ndarray, segs: list, min_width: int) -> list:
+    """Two touching views (e.g. 3/4-back + back) come out as one over-wide segment: split it at its thinnest column."""
+    widths = sorted(b - a + 1 for a, b in segs)
+    typical = widths[len(widths) // 2] if len(widths) > 2 else widths[0]
+    out = []
+    for a, b in segs:
+        w = b - a + 1
+        if w > 1.6 * typical and w >= 2 * min_width:
+            lo, hi = a + int(0.3 * w), a + int(0.7 * w)
+            cut = lo + int(np.argmin(counts[lo : hi + 1]))
+            out += [[a, cut - 1], [cut + 1, b]]
+        else:
+            out.append([a, b])
+    return out
+
+
 def split_figures(mask: np.ndarray, min_gap: int = 3, min_width: int = 35) -> list[tuple[int, int]]:
     counts = mask.sum(axis=0)
     # relative threshold: thin bridges (bag straps, touching elbows) count as valleys
@@ -201,6 +217,7 @@ def split_figures(mask: np.ndarray, min_gap: int = 3, min_width: int = 35) -> li
     segs = [s for s in segs if s[1] - s[0] + 1 >= min_width]
     if not segs:
         return []
+    segs = split_merged(counts, segs, min_width)
     # drop partial neighbours: keep figures at least 55% as tall as the tallest
     heights = [int(mask[:, a : b + 1].any(axis=1).sum()) for a, b in segs]
     tall = max(heights)
@@ -493,6 +510,8 @@ DEFAULT_BOXES = {
     "default": (445, 52, 1040, 408),
     "anna": (525, 52, 1045, 408),
     "ben": (490, 40, 1085, 345),  # wheelchair user, 4 views (front, 3/4, side, back)
+    "gwen": (445, 52, 1075, 408),   # wider panel; the two back views touch -> see CUTS
+    "ruben": (445, 52, 1085, 408),  # the back view extends past the default right edge
 }
 
 # overlapping figures (wheelchairs, wide props) need manual split columns (absolute x on the sheet)
@@ -501,10 +520,49 @@ CUTS = {
 }
 
 
+
 def load_boxes(path: str | None) -> dict:
     if path and os.path.exists(path):
         return {**DEFAULT_BOXES, **json.load(open(path))}
     return dict(DEFAULT_BOXES)
+
+
+def shift(img: np.ndarray, dy: int = 0, dx: int = 0) -> np.ndarray:
+    """Move a sprite by whole pixels inside its canvas (transparent fill)."""
+    out = np.zeros_like(img)
+    h, w = img.shape[:2]
+    ys, xs = slice(max(0, dy), h + min(0, dy)), slice(max(0, dx), w + min(0, dx))
+    yd, xd = slice(max(0, -dy), h + min(0, -dy)), slice(max(0, -dx), w + min(0, -dx))
+    out[ys, xs] = img[yd, xd]
+    return out
+
+
+def head_bob(img: np.ndarray, dy: int, split: float = 0.38) -> np.ndarray:
+    """Move only the upper body (head/shoulders) by dy px: a 1 px nod reads as speaking/working at 3x."""
+    rows = np.where(img[..., 3].any(axis=1))[0]
+    top, bottom = int(rows[0]), int(rows[-1])
+    cut = top + int((bottom - top) * split)
+    out = img.copy()
+    out[:cut] = 0
+    out[:cut] = shift(img, dy)[:cut]
+    out[cut:] = np.where(out[cut:, :, 3:4] > 0, out[cut:], img[cut:])
+    return out
+
+
+def expression_frames(front: np.ndarray) -> dict[str, np.ndarray]:
+    """Frames animations.json also references (talk/interact/tool/stressed). Derived from the front idle:
+    a 1 px nod for talk/interact (2 frames), still for tool, a 1 px slump for stressed."""
+    nod = head_bob(front, 1)
+    return {
+        # NPC naming (animations.json: idle_front / talk_front / interaction)
+        "idle_front_01": front,
+        "interaction_front_01": front,
+        # playable naming
+        "talk_front_01": front, "talk_front_02": nod,
+        "interact_front_01": front, "interact_front_02": nod,
+        "tool_front_01": front,
+        "stressed_front_01": head_bob(front, 1, 0.5),
+    }
 
 
 def build_character(char_id: str, sheet_path: str, box, height: int, colors: int, size: int = 64):
@@ -522,6 +580,7 @@ def build_character(char_id: str, sheet_path: str, box, height: int, colors: int
         frames[f"idle_{d}_01"] = still
         for i, f in enumerate(walk_cycle(still, views[d]), 1):
             frames[f"walk_{d}_{i:02d}"] = f
+    frames.update(expression_frames(front))
     return frames, palette, stills
 
 

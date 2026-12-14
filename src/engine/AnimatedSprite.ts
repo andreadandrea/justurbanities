@@ -31,7 +31,9 @@ export class AnimatedSprite {
 
   constructor(
     private readonly set: AnimationSet,
-    private readonly frames: Map<string, HTMLImageElement>
+    private readonly frames: Map<string, HTMLImageElement>,
+    /** Frames are pixel art (64×64 canvas): the renderer draws them at an integer scale, unsmoothed. */
+    readonly pixelArt = false
   ) {
     this.currentName = Object.keys(set.animations)[0] ?? "";
   }

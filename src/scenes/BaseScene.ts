@@ -207,6 +207,7 @@ export abstract class BaseScene {
       y: player.y,
       ...spriteSize(sprite ?? fallback),
       image: sprite ?? fallback,
+      pixelArt: sprite !== undefined && this.playerSprite?.pixelArt === true,
       interactive: false
     };
   }

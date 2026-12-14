@@ -16,10 +16,21 @@ describe("collectAssetUrls", () => {
     expect(urls).toContain("/justurbanities/assets/characters/maya/icons/icon_maya.png");
     expect(urls).toContain("/justurbanities/assets/characters/anna/portraits/portrait_anna_neutral.png");
     expect(urls).toContain("/justurbanities/assets/characters/ben/atlas/ben_atlas.json");
-    // sprite frames come from animations.json: <spritesDir><frame>.png
-    expect(urls).toContain("/justurbanities/assets/characters/anna/sprites/char_anna_talk_front_01.png");
+    // sprite frames come from animations.json: <pixelSpritesDir><frame>.png (pixel art replaces the legacy frames)
+    expect(urls).toContain("/justurbanities/assets/characters/anna/pixel/char_anna_talk_front_01.png");
+    expect(urls.some((url) => url.includes("/anna/sprites/"))).toBe(false);
     // reference sheets are not runtime assets
     expect(urls.some((url) => url.includes("/references/"))).toBe(false);
+  });
+
+  it("prefers pixelSpritesDir over spritesDir and falls back when it is absent", () => {
+    const anim: AnimationsData = { a: { atlas: "a", frameRate: 8, animations: { idle_down: ["char_a_idle_down_01"] } } };
+    const withPixel: AssetManifest = {
+      characters: [{ id: "a", generatedAssets: { spritesDir: "old/", pixelSpritesDir: "pixel/" } }]
+    };
+    const legacy: AssetManifest = { characters: [{ id: "a", generatedAssets: { spritesDir: "old/" } }] };
+    expect(collectAssetUrls(withPixel, anim, "/")).toEqual(["/pixel/char_a_idle_down_01.png"]);
+    expect(collectAssetUrls(legacy, anim, "/")).toEqual(["/old/char_a_idle_down_01.png"]);
   });
 
   it("deduplicates and tolerates characters without animations", () => {

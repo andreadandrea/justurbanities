@@ -118,11 +118,11 @@ prima dell'integrazione, come concordato.
 
 ## 6. Raccomandazione e rischi
 
-1. **Subito (basso rischio):** usare la pipeline per gli sprite 2D del gioco. Peso ~30× inferiore, stile coerente,
-   nessun cambio di architettura. **Prerequisito nel renderer**: `CanvasRenderer` non imposta mai
-   `ctx.imageSmoothingEnabled = false` (e `resize()` azzera lo stato del contesto) né `image-rendering: pixelated`:
-   gli sprite pixel art verrebbero sfocati. Servono anche scale intere (48 px × 3 ≈ 144 px, vicino ai 150 di
-   `PLAYER_HEIGHT`).
+1. **Fatto (basso rischio):** la pipeline alimenta gli sprite 2D del gioco. Peso ~30× inferiore, stile coerente, nessun
+   cambio di architettura. `CanvasRenderer` ora disegna gli sprite pixel art con `imageSmoothingEnabled = false`
+   (impostato a ogni disegno, perché `resize()` azzera lo stato del contesto) e a **scala intera ×3**
+   (`src/engine/pixelArt.ts`: 64 px × 3 = 192 px, personaggio ≈ 144 px, vicino ai 150 px di prima), con posizione
+   arrotondata al pixel. Il flag è `RenderableEntity.pixelArt`, quindi icone e ritratti restano lisci.
 2. **3D = decisione di prodotto, non tecnica.** AGENTS.md indica Canvas 2D custom come direzione obbligatoria e vieta i
    "game framework pesanti"; three.js è una libreria, ma è comunque uno scostamento. Se si vuole, farlo come
    **modalità opzionale** (`import()` dinamico, fuori dal precache di default, gestita dai controlli cache offline),
@@ -137,8 +137,20 @@ prima dell'integrazione, come concordato.
 
 - **Misurare su dispositivi reali** (telefono fascia bassa/media, tablet, laptop integrato) con DevTools Performance /
   Safari Timelines: frame time, GPU vs CPU, temperatura dopo 5 minuti. Qui non è stato possibile.
-- Correggere le viste di schiena di Gwen, Giorgia, Ruben (tagli manuali in `CUTS`) e passare i volti a una rifinitura
+- Passare i volti a una rifinitura
   a mano o a un secondo passaggio con 64 px.
 - Sostituire le animazioni procedurali con cicli disegnati; aggiungere `talk`/`interaction`.
-- Integrare gli sprite 2D in `public/assets/characters/<id>/pixel/` + `animations.json` (dopo il fix del renderer).
 - Test 3×3 delle tile e layer del fondale; valutare una compressione WebP lossless per gli atlanti.
+
+## 8. Integrazione nel gioco (fatta)
+
+- `public/assets/characters/<id>/pixel/`: 28 PNG 64×64 per personaggio (22 personaggi, 2,5 MB in totale), con gli stessi
+  nomi di frame di `animations.json` (idle/walk 4 direzioni, `talk`, `interact`, `tool`, `stressed`, più i nomi NPC
+  `idle_front`, `talk_front`, `interaction`). I frame espressivi derivano dall'idle frontale (cenno di 1 px).
+- `asset_manifest.json`: nuovo campo opzionale `pixelSpritesDir` (schema zod aggiornato). `SpriteRepository` lo
+  preferisce a `spritesDir`; `OfflineAssetCache` mette in cache solo la cartella realmente usata. Il personaggio
+  `custom` (senza sheet) resta sul vecchio percorso.
+- Le vecchie cartelle `sprites/` (ritagli provvisori delle sheet, ~1,7 MB a personaggio) non sono più usate dal gioco,
+  tranne `custom`: si possono eliminare in un secondo momento per alleggerire il repo.
+- Test: scala intera e arrotondamento, flag su `AnimatedSprite`, preferenza `pixelSpritesDir`, e un controllo su disco che
+  ogni frame referenziato esista come PNG 64×64.

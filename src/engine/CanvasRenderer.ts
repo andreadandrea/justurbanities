@@ -1,5 +1,6 @@
 import type { RenderableEntity } from "../types/Entity";
 import type { Camera2D } from "./Camera2D";
+import { pixelSpriteRect } from "./pixelArt";
 
 export type WorldSize = { width: number; height: number };
 
@@ -110,7 +111,13 @@ export class CanvasRenderer {
   drawEntity(entity: RenderableEntity): void {
     const image = entity.image;
     const ctx = this.ctx;
-    if (image) {
+    if (image && entity.pixelArt && image.naturalWidth > 0 && image.naturalHeight > 0) {
+      // Smoothing is a context state that canvas resizes reset, so set it where it is used and restore it after.
+      const r = pixelSpriteRect(entity.x, entity.y, image.naturalWidth, image.naturalHeight);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(image, r.x, r.y, r.width, r.height);
+      ctx.imageSmoothingEnabled = true;
+    } else if (image) {
       const w = entity.width;
       const h = entity.height;
       ctx.drawImage(image, entity.x - w / 2, entity.y - h, w, h);

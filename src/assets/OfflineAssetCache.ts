@@ -22,7 +22,7 @@ export type DownloadProgress = {
 /**
  * Every runtime asset a full offline session needs: icons, all portrait
  * expressions, atlases and the individual sprite frames referenced by
- * animations.json (frame id + .png inside the character's spritesDir).
+ * animations.json (frame id + .png inside the character's pixelSpritesDir, else spritesDir).
  * Reference sheets are excluded on purpose (heavy, not used at runtime).
  */
 export function collectAssetUrls(manifest: AssetManifest, animations: AnimationsData, base: string): string[] {
@@ -41,7 +41,8 @@ export function collectAssetUrls(manifest: AssetManifest, animations: Animations
       urls.add(portrait);
     }
 
-    const spritesDir = assets?.spritesDir;
+    // Pixel-art frames replace the legacy ones at runtime, so only the directory actually used is cached.
+    const spritesDir = assets?.pixelSpritesDir ?? assets?.spritesDir;
     const characterAnimations = animations[character.id];
     if (spritesDir && characterAnimations) {
       for (const frames of Object.values(characterAnimations.animations)) {

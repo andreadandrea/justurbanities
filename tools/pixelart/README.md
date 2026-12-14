@@ -6,8 +6,8 @@ dalle reference sheet, animarli e valutare un mondo pixel-art 3D. Studio di fatt
 ## Personaggi → sprite pixel art (solo numpy + Pillow)
 
 ```bash
-python3 tools/pixelart/pixelart.py characters --id samir --out /tmp/pixel/samir      # 20 frame 64x64 (idle + walk x 4 direzioni)
-python3 tools/pixelart/pixelart.py characters --id ben --out /tmp/pixel/ben          # box/tagli per-personaggio in DEFAULT_BOXES / CUTS
+python3 tools/pixelart/pixelart.py characters --id samir --out /tmp/pixel      # scrive /tmp/pixel/samir/char_samir_*.png (28 frame 64x64)
+python3 tools/pixelart/pixelart.py characters --id ben --out /tmp/pixel          # box/tagli per-personaggio in DEFAULT_BOXES / CUTS
 python3 tools/pixelart/pixelart.py scene --src <sheet.jpeg> --box x0,y0,x1,y1 --out scene.png --width 160 --colors 28
 ```
 
@@ -27,3 +27,6 @@ node tools/pixelart/diorama3d/bench.mjs /tmp/web      # benchmark headless (rich
 
 Il benchmark headless usa SwiftShader (rasterizzatore CPU): i tempi assoluti **non** sono quelli di un dispositivo reale;
 draw call, triangoli, memoria e la scalatura con i pixel sì.
+
+Per aggiornare gli sprite del gioco: genera in una cartella temporanea e copia `char_*.png` in
+`public/assets/characters/<id>/pixel/` (poi `npm test` verifica che copra tutti i frame di `animations.json`).
