@@ -150,7 +150,7 @@ prima dell'integrazione, come concordato.
 - `asset_manifest.json`: nuovo campo opzionale `pixelSpritesDir` (schema zod aggiornato). `SpriteRepository` lo
   preferisce a `spritesDir`; `OfflineAssetCache` mette in cache solo la cartella realmente usata. Il personaggio
   `custom` (senza sheet) resta sul vecchio percorso.
-- Le vecchie cartelle `sprites/` (ritagli provvisori delle sheet, ~12 MB) sono state eliminate e `spritesDir` rimosso dal
-  manifest per questi 22 personaggi; il fallback resta nel codice per eventuali personaggi senza pixel art.
+- Le vecchie cartelle `sprites/` (ritagli provvisori delle sheet, ~1,7 MB a personaggio) non sono più usate dal gioco,
+  tranne `custom`: si possono eliminare in un secondo momento per alleggerire il repo.
 - Test: scala intera e arrotondamento, flag su `AnimatedSprite`, preferenza `pixelSpritesDir`, e un controllo su disco che
   ogni frame referenziato esista come PNG 64×64.
