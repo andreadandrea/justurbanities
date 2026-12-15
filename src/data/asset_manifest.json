@@ -18,7 +18,6 @@
         },
         "atlasImage": "assets/characters/abdullah/atlas/abdullah_atlas.png",
         "atlasJson": "assets/characters/abdullah/atlas/abdullah_atlas.json",
-        "spritesDir": "assets/characters/abdullah/sprites/",
         "pixelSpritesDir": "assets/characters/abdullah/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -40,7 +39,6 @@
         },
         "atlasImage": "assets/characters/alexandria/atlas/alexandria_atlas.png",
         "atlasJson": "assets/characters/alexandria/atlas/alexandria_atlas.json",
-        "spritesDir": "assets/characters/alexandria/sprites/",
         "pixelSpritesDir": "assets/characters/alexandria/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -62,7 +60,6 @@
         },
         "atlasImage": "assets/characters/amin/atlas/amin_atlas.png",
         "atlasJson": "assets/characters/amin/atlas/amin_atlas.json",
-        "spritesDir": "assets/characters/amin/sprites/",
         "pixelSpritesDir": "assets/characters/amin/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -84,7 +81,6 @@
         },
         "atlasImage": "assets/characters/anna/atlas/anna_atlas.png",
         "atlasJson": "assets/characters/anna/atlas/anna_atlas.json",
-        "spritesDir": "assets/characters/anna/sprites/",
         "pixelSpritesDir": "assets/characters/anna/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -106,7 +102,6 @@
         },
         "atlasImage": "assets/characters/ben/atlas/ben_atlas.png",
         "atlasJson": "assets/characters/ben/atlas/ben_atlas.json",
-        "spritesDir": "assets/characters/ben/sprites/",
         "pixelSpritesDir": "assets/characters/ben/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -128,7 +123,6 @@
         },
         "atlasImage": "assets/characters/donald/atlas/donald_atlas.png",
         "atlasJson": "assets/characters/donald/atlas/donald_atlas.json",
-        "spritesDir": "assets/characters/donald/sprites/",
         "pixelSpritesDir": "assets/characters/donald/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -150,7 +144,6 @@
         },
         "atlasImage": "assets/characters/elena/atlas/elena_atlas.png",
         "atlasJson": "assets/characters/elena/atlas/elena_atlas.json",
-        "spritesDir": "assets/characters/elena/sprites/",
         "pixelSpritesDir": "assets/characters/elena/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -172,7 +165,6 @@
         },
         "atlasImage": "assets/characters/giorgia/atlas/giorgia_atlas.png",
         "atlasJson": "assets/characters/giorgia/atlas/giorgia_atlas.json",
-        "spritesDir": "assets/characters/giorgia/sprites/",
         "pixelSpritesDir": "assets/characters/giorgia/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -194,7 +186,6 @@
         },
         "atlasImage": "assets/characters/gwen/atlas/gwen_atlas.png",
         "atlasJson": "assets/characters/gwen/atlas/gwen_atlas.json",
-        "spritesDir": "assets/characters/gwen/sprites/",
         "pixelSpritesDir": "assets/characters/gwen/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -216,7 +207,6 @@
         },
         "atlasImage": "assets/characters/lia/atlas/lia_atlas.png",
         "atlasJson": "assets/characters/lia/atlas/lia_atlas.json",
-        "spritesDir": "assets/characters/lia/sprites/",
         "pixelSpritesDir": "assets/characters/lia/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -238,7 +228,6 @@
         },
         "atlasImage": "assets/characters/luca/atlas/luca_atlas.png",
         "atlasJson": "assets/characters/luca/atlas/luca_atlas.json",
-        "spritesDir": "assets/characters/luca/sprites/",
         "pixelSpritesDir": "assets/characters/luca/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -260,7 +249,6 @@
         },
         "atlasImage": "assets/characters/marta/atlas/marta_atlas.png",
         "atlasJson": "assets/characters/marta/atlas/marta_atlas.json",
-        "spritesDir": "assets/characters/marta/sprites/",
         "pixelSpritesDir": "assets/characters/marta/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -282,7 +270,6 @@
         },
         "atlasImage": "assets/characters/matilda/atlas/matilda_atlas.png",
         "atlasJson": "assets/characters/matilda/atlas/matilda_atlas.json",
-        "spritesDir": "assets/characters/matilda/sprites/",
         "pixelSpritesDir": "assets/characters/matilda/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -304,7 +291,6 @@
         },
         "atlasImage": "assets/characters/maya/atlas/maya_atlas.png",
         "atlasJson": "assets/characters/maya/atlas/maya_atlas.json",
-        "spritesDir": "assets/characters/maya/sprites/",
         "pixelSpritesDir": "assets/characters/maya/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -326,7 +312,6 @@
         },
         "atlasImage": "assets/characters/mrs_viveca/atlas/mrs_viveca_atlas.png",
         "atlasJson": "assets/characters/mrs_viveca/atlas/mrs_viveca_atlas.json",
-        "spritesDir": "assets/characters/mrs_viveca/sprites/",
         "pixelSpritesDir": "assets/characters/mrs_viveca/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -348,7 +333,6 @@
         },
         "atlasImage": "assets/characters/pablo/atlas/pablo_atlas.png",
         "atlasJson": "assets/characters/pablo/atlas/pablo_atlas.json",
-        "spritesDir": "assets/characters/pablo/sprites/",
         "pixelSpritesDir": "assets/characters/pablo/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -370,7 +354,6 @@
         },
         "atlasImage": "assets/characters/ruben/atlas/ruben_atlas.png",
         "atlasJson": "assets/characters/ruben/atlas/ruben_atlas.json",
-        "spritesDir": "assets/characters/ruben/sprites/",
         "pixelSpritesDir": "assets/characters/ruben/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -392,7 +375,6 @@
         },
         "atlasImage": "assets/characters/samir/atlas/samir_atlas.png",
         "atlasJson": "assets/characters/samir/atlas/samir_atlas.json",
-        "spritesDir": "assets/characters/samir/sprites/",
         "pixelSpritesDir": "assets/characters/samir/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -414,7 +396,6 @@
         },
         "atlasImage": "assets/characters/sigrid/atlas/sigrid_atlas.png",
         "atlasJson": "assets/characters/sigrid/atlas/sigrid_atlas.json",
-        "spritesDir": "assets/characters/sigrid/sprites/",
         "pixelSpritesDir": "assets/characters/sigrid/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -436,7 +417,6 @@
         },
         "atlasImage": "assets/characters/siobhan/atlas/siobhan_atlas.png",
         "atlasJson": "assets/characters/siobhan/atlas/siobhan_atlas.json",
-        "spritesDir": "assets/characters/siobhan/sprites/",
         "pixelSpritesDir": "assets/characters/siobhan/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -458,7 +438,6 @@
         },
         "atlasImage": "assets/characters/tom/atlas/tom_atlas.png",
         "atlasJson": "assets/characters/tom/atlas/tom_atlas.json",
-        "spritesDir": "assets/characters/tom/sprites/",
         "pixelSpritesDir": "assets/characters/tom/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
@@ -480,7 +459,6 @@
         },
         "atlasImage": "assets/characters/zoe/atlas/zoe_atlas.png",
         "atlasJson": "assets/characters/zoe/atlas/zoe_atlas.json",
-        "spritesDir": "assets/characters/zoe/sprites/",
         "pixelSpritesDir": "assets/characters/zoe/pixel/"
       },
       "status": "placeholder_runtime_assets_generated_from_reference_sheet"
